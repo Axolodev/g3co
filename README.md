@@ -2,7 +2,7 @@
 
 G3co (pronounced "Gecko" 🦎) is a web app for designing 3D-printable business cards. Personalise it to your own liking, then download it as an `.stl` file.
 
-It was created by [Roberto Reyes](https://github.com/Axolodev) to learn more about 3D object management with [React Three Fiber](https://r3f.docs.pmnd.rs/).
+It was created by me, [Roberto Reyes](https://github.com/Axolodev), to learn more about 3D object management with [React Three Fiber](https://r3f.docs.pmnd.rs/).
 
 ## Tech stack
 
@@ -60,3 +60,12 @@ Tests live next to the code they cover, as `*.spec.ts(x)`.
 ## Contributing
 
 Bug reports and ideas are welcome on the [GitHub issue tracker](https://github.com/Axolodev/biscard/issues). Before opening a pull request, run `npm run lint`, `npm test` and `npm run build`.
+
+
+## Key decisions
+
+- **One model or separate ones.** You can download the card as a single STL, or as separate ones with the card, text and QR code in a ZIP File. The separate files are meant for multi-coloured printing, where the text and QR code can be printed as part of the card using a different filament. I kept the UI simple by hiding the second option behind a dropdown, and this extra feature just meant a bit of extra export code. [See the code](src/store/meshStore.tsx)
+
+- **Saving the form between visits.** The form is saved in `localStorage`, so any user can come back and make as many variants of a card as they want without retyping all their information again. When the application loads, the saved data is merged over the current defaults, group by group, so a field missing from older saved data gets its default value. This doesn't cover renamed fields or fields whose meaning changes. If the app grows, the next step is to add a feature to version the saved state and handle state migrations, using Zustand's `version` and `migrate` options. [Code](src/store/formStateStore.ts)
+
+- **Language detection instead of separate URLs.** The first visit uses the browser's preferred language, and a language the user picks is remembered in a cookie. I considered separate URLs for English and Spanish, but I think detection gives a better UX. The app might lose some SEO advantages, but the goal of this app wasn't for it to have proper SEO. I keep cookies for small preferences like language and theme, and put the larger form data in `localStorage`. [Code](src/i18n/config.ts)
