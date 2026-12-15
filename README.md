@@ -62,7 +62,7 @@ Tests live next to the code they cover, as `*.spec.ts(x)`.
 Bug reports and ideas are welcome on the [GitHub issue tracker](https://github.com/Axolodev/biscard/issues). Before opening a pull request, run `npm run lint`, `npm test` and `npm run build`.
 
 
-## Key decisions
+## Key design decisions
 
 - **One model or separate ones.** You can download the card as a single STL, or as separate ones with the card, text and QR code in a ZIP File. The separate files are meant for multi-coloured printing, where the text and QR code can be printed as part of the card using a different filament. I kept the UI simple by hiding the second option behind a dropdown, and this extra feature just meant a bit of extra export code. [See the code](src/store/meshStore.tsx)
 
